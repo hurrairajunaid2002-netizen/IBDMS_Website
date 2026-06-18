@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ─── Surface palette ───────────────────────────────────── */
+  --color-background:       #FFFFFF;
+  --color-surface:          #F8FAFC;
+  --color-surface-raised:   #F1F5F9;
+  --color-surface-overlay:  #E2E8F0;
+
+  /* ─── Border palette ────────────────────────────────────── */
+  --color-border:           #E2E8F0;
+  --color-border-strong:    #CBD5E1;
+
+  /* ─── Crimson / Blood Red accent ────────────────────────── */
+  --color-crimson:          #DC2626;
+  --color-crimson-bright:   #B91C1C;
+  --color-crimson-glow:     rgba(220, 38, 38, 0.15);
+  --color-crimson-muted:    #FEF2F2;
+
+  /* ─── Typography ─────────────────────────────────────────── */
+  --color-text-primary:     #0F172A;
+  --color-text-secondary:   #475569;
+  --color-text-muted:       #94A3B8;
+
+  /* ─── Status colours ────────────────────────────────────── */
+  --color-success:          #16A34A;
+  --color-success-muted:    #F0FDF4;
+  --color-warning:          #D97706;
+  --color-warning-muted:    #FFFBEB;
+  --color-info:             #2563EB;
+  --color-info-muted:       #EFF6FF;
+
+  /* ─── Typography tokens ─────────────────────────────────── */
+  --font-sans: var(--font-geist-sans, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* ─── Radius tokens ─────────────────────────────────────── */
+  --radius-sm:  0.375rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Reset & base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--color-surface); }
+::-webkit-scrollbar-thumb  { background: #FECACA; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #FCA5A5; }
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection { background: #FEE2E2; color: #7F1D1D; }
+
+/* ── Glass card — crisp white frosted panel ─────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+/* ── Glow border — crimson ring on white cards ───────────────── */
+.border-glow-crimson {
+  border: 1px solid #FECACA;
+  box-shadow: 0 0 0 3px #FEF2F2, 0 1px 3px rgba(220, 38, 38, 0.08);
+}
+
+/* ── Light page grid ─────────────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Radial highlight — crimson blush on white ───────────────── */
+.radial-glow-crimson {
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, #FEF2F2 0%, transparent 70%);
+}
+
+/* ── Gradient text ───────────────────────────────────────────── */
+.text-gradient-crimson {
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 60%, #991B1B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Skeleton shimmer — bright silver wave ───────────────────── */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F1F5F9 0%,
+    #E2E8F0 50%,
+    #F1F5F9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Live pulse — crimson dot ────────────────────────────────── */
+@keyframes pulse-crimson {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+}
+.pulse-dot { animation: pulse-crimson 2s ease-in-out infinite; }
+
+/* ── Fade-in-up animation ────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.5s ease-out forwards; }
+
+/* ── Table row hover — feather light ────────────────────────── */
+.table-row-hover:hover { background: #F8FAFC; }
+
+/* ── Card shadow ─────────────────────────────────────────────── */
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04),
+              0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.card-shadow-md {
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06),
+              0 8px 24px rgba(15, 23, 42, 0.08);
 }
